@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161616">
+  <title>Bicentennial Trail Planner</title>
+  <meta name="description" content="Plan runs, rides and skis on the trails in Far North Bicentennial Park, Anchorage.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Bicentennial Trail Planner</h1>
+  <select id="units" aria-label="Units">
+    <option value="imperial">miles, feet</option>
+    <option value="metric">km, meters</option>
+  </select>
+</header>
+
+<div id="side">
+  <div id="tabs" role="tablist">
+    <button role="tab" id="tab-planning" aria-controls="planning">Trail planning</button>
+    <button role="tab" id="tab-shortest" aria-controls="shortest">Shortest route</button>
+  </div>
+
+  <div id="planning" role="tabpanel" aria-labelledby="tab-planning">
+    <p>Click a start, then click trails in the order you want to do them.</p>
+    <p class="small">If a trail is farther away, the shortest way to it is added. Click the same trail again to go back along it.</p>
+    <p>
+      <button id="plan-undo">Undo</button>
+      <button id="plan-clear">Clear</button>
+      <button id="plan-back">Back to start</button>
+      <button id="plan-outback">Out and back</button>
+    </p>
+    <h2>Route</h2>
+    <div id="planned-route"></div>
+    <h2>Trail types</h2>
+    <div id="key"></div>
+  </div>
+
+  <div id="shortest" role="tabpanel" aria-labelledby="tab-shortest" hidden>
+    <p>Pick the trails you want to do and get the shortest route that covers all of them.</p>
+
+    <h2>Pick trails</h2>
+    <p><b id="picked">Loading trails...</b></p>
+    <p>
+      <button id="undo">Undo</button>
+      <button id="clear">Clear</button>
+      <button id="invert">Invert</button>
+      <button id="lasso-add">Lasso</button>
+      <button id="lasso-remove">Lasso remove</button>
+    </p>
+    <p>
+      Click to pick
+      <label><input type="radio" name="clickmode" value="piece" checked> one piece</label>
+      <label><input type="radio" name="clickmode" value="trail"> whole trail</label>
+    </p>
+    <p class="small mouse-only">Shift+drag lassos trails, Alt+drag removes them.</p>
+    <div id="types"></div>
+    <input type="search" id="search" placeholder="Search trail names" aria-label="Search trail names" autocomplete="off">
+    <div id="names"></div>
+
+    <h2>Options</h2>
+    <p>
+      <label><input type="checkbox" id="use-links" checked> Use link trails</label><br>
+      <span class="small">Lets the route use trails you didn't pick to get between the ones you did.</span>
+    </p>
+    <p>
+      <label>Skip pieces shorter than <input type="number" id="min-length" min="0" value="0"> <span id="min-unit">ft</span></label><br>
+      <span class="small">unless they are on the way</span>
+    </p>
+
+    <h2>Start and finish</h2>
+    <p>
+      Start: <span id="start-text">anywhere</span>
+      <button id="start-set">Set on map</button>
+      <button id="start-clear" hidden>Remove</button>
+    </p>
+    <p>
+      Finish:
+      <label><input type="radio" name="finish" value="loop" checked> at start</label>
+      <label><input type="radio" name="finish" value="anywhere"> anywhere</label>
+      <label><input type="radio" name="finish" value="point"> on map</label>
+      <button id="finish-set" hidden>Set on map</button>
+    </p>
+
+    <h2>Route</h2>
+    <div id="shortest-route"></div>
+  </div>
+</div>
+
+<div id="map-area">
+  <div id="map"></div>
+  <div id="message" role="status" hidden></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="network.js"></script>
+<script src="solver.js"></script>
+<script src="map.js"></script>
+<script src="route.js"></script>
+<script src="shortest.js"></script>
+<script src="planning.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
